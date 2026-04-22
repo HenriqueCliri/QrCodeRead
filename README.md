@@ -1,40 +1,31 @@
-# 📷 Leitor de QR Code em Java
+# Aplicação Web de Envio de Produtos com QR Code
 
-Este projeto é um **leitor de QR Code** desenvolvido em **Java**, capaz de capturar e interpretar códigos QR a partir de imagens ou da câmera do dispositivo. Ele é ideal para aplicações desktop que necessitam de uma funcionalidade simples e eficiente para leitura de QR Codes.
+Esta aplicação foi evoluída para um fluxo web completo de **geração e leitura de QR Code** para registrar envios de produtos em banco de dados.
 
----
+## Funcionalidades
 
-## 🧠 Funcionalidades
+- Geração de QR Code para um produto (nome, código e quantidade).
+- Interface web para leitura de QR Code com câmera.
+- Registro automático do envio no banco ao ler o QR Code.
+- Lista de envios registrados em tempo real.
+- Banco H2 em memória para ambiente local.
 
-- Leitura de QR Code a partir de **imagens locais**
-- Leitura em tempo real via **webcam**
-- Exibição do conteúdo decodificado (URLs, textos, etc.)
-- Interface gráfica simples e objetiva (caso use Java Swing/JavaFX)
-- Suporte a múltiplos formatos (QR Code, Data Matrix, etc.) *(dependendo da biblioteca)*
+## Tecnologias
 
----
+- Java 17
+- Spring Boot (Web, Thymeleaf, JPA)
+- ZXing (geração de QR code)
+- H2 Database
+- html5-qrcode (leitura via browser/câmera)
 
-## 🚀 Tecnologias Utilizadas
+## Como executar
 
-- **Java 8+**
-- **ZXing** (Zebra Crossing) – biblioteca para leitura de códigos de barras e QR Code
-- **AWS** (Sdk) - para hospedagem do serviço
+```bash
+./mvnw spring-boot:run
+```
 
----
+Abra:
 
-## ✅ Pré-requisitos
+- App: `http://localhost:8080`
+- Console H2: `http://localhost:8080/h2-console`
 
-Antes de executar o projeto, você precisará de:
-
-- [JDK 8 ou superior](https://www.oracle.com/java/technologies/javase-downloads.html) (no caso, estou utilizando java 17)
-- [Maven](https://maven.apache.org/) ou outro gerenciador de dependências (caso o projeto use)
-- Webcam (para leitura em tempo real)
-
----
-
-## 🔧 Instalação
-
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/HenriqueCliri/qrcode-read.git
-   cd qrcode-read
