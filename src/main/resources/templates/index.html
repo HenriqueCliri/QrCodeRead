@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Envio de Produtos por QR Code</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://unpkg.com/html5-qrcode" defer></script>
+    <script src="/js/app.js" defer></script>
+</head>
+
+<body>
+    <main class="container">
+        <h1>Envio de Produtos por QR Code</h1>
+
+        <section class="card">
+            <h2>1) Gerar QR Code do produto</h2>
+            <form id="generate-form">
+                <label>Nome do produto
+                    <input type="text" id="productName" required>
+                </label>
+                <label>Código do produto
+                    <input type="text" id="productCode" required>
+                </label>
+                <label>Quantidade
+                    <input type="number" id="quantity" min="1" value="1" required>
+                </label>
+                <button type="submit">Gerar QR Code</button>
+            </form>
+            <div id="qr-output" class="qr-output hidden">
+                <p>QR Code gerado:</p>
+                <img id="qr-image" alt="QR code do produto">
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>2) Ler QR Code e registrar envio</h2>
+            <div id="reader"></div>
+            <button id="start-scan">Iniciar câmera</button>
+            <p id="scan-feedback"></p>
+        </section>
+
+        <section class="card">
+            <h2>Envios registrados</h2>
+            <button id="refresh">Atualizar lista</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Produto</th>
+                        <th>Código</th>
+                        <th>Quantidade</th>
+                        <th>Data/Hora</th>
+                    </tr>
+                </thead>
+                <tbody id="shipments-body"></tbody>
+            </table>
+        </section>
+    </main>
+</body>
+
+</html>
