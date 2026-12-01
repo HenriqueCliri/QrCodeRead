@@ -1,31 +1,30 @@
-# Aplicação Web de Envio de Produtos com QR Code
+# Web Application for Product Shipping with QR Code
 
-Esta aplicação foi evoluída para um fluxo web completo de **geração e leitura de QR Code** para registrar envios de produtos em banco de dados.
+This application has been developed into a complete web-based workflow for **QR Code generation and scanning**, allowing product shipments to be registered in a database.
 
-## Funcionalidades
+## Features
 
-- Geração de QR Code para um produto (nome, código e quantidade).
-- Interface web para leitura de QR Code com câmera.
-- Registro automático do envio no banco ao ler o QR Code.
-- Lista de envios registrados em tempo real.
-- Banco H2 em memória para ambiente local.
+- Generate QR Codes for products (name, code, and quantity).
+- Web interface for scanning QR Codes using a camera.
+- Automatically register shipments in the database when a QR Code is scanned.
+- Real-time list of registered shipments.
+- In-memory H2 database for local development.
 
-## Tecnologias
+## Technologies
 
 - Java 17
 - Spring Boot (Web, Thymeleaf, JPA)
-- ZXing (geração de QR code)
+- ZXing (QR Code generation)
 - H2 Database
-- html5-qrcode (leitura via browser/câmera)
+- html5-qrcode (browser/camera scanning)
 
-## Como executar
+## How to Run
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Abra:
+Open:
 
 - App: `http://localhost:8080`
-- Console H2: `http://localhost:8080/h2-console`
-
+- H2 Console: `http://localhost:8080/h2-console`
